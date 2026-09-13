@@ -1,12 +1,13 @@
 import "./App.css";
+import  categories from "./data/categories.json";
+import  featureproducts from "./data/featureproducts.json";
 
 function App() {
+  console.log(categories);
   return (
     <>
       <nav className="navbar navbar-light bg-light">
         <div className="container-fluid">
-
-          {/* Logo */}
           <a className="navbar-brand fw-bold text-primary" href="#">
             MyShop
           </a>
@@ -20,6 +21,11 @@ function App() {
               aria-label="Search"
             />
           </form>
+          <div className="d-flex gap-3">
+  <i className="fa-solid fa-user"></i>
+  <i className="fa-solid fa-heart"></i>
+  <i className="fa-solid fa-cart-shopping"></i>
+</div>
 
         </div>
       </nav>
@@ -54,257 +60,168 @@ function App() {
     </div>
   </div>
 </section>
-{/* Shop by Category */}
+{/*  Category */}
 <section className="py-4">
   <div className="container">
-
-    <h5 className="fw-bold mb-3">
-      Shop by Category
-    </h5>
-
-    <div className="row g-3">
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">🖥️</div>
-          <p className="fw-semibold mb-0">Electronics</p>
+<div>
+  <h2 className="fw-bold mb-3">
+      Categories
+    </h2>
+  <div className="row g-3">
+  {
+  categories.map((c)=>(
+   <div  key={c.id} className="col-6 col-sm-4 col-md-2">
+      
+      <div className="card border-0 shadow-sm text-center py-3">
+       <i className={c.icon }></i>
+          <p className="fw-semibold mb-0">{c.name}</p>
         </div>
-      </div>
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">👕</div>
-          <p className="fw-semibold mb-0">Fashion</p>
-        </div>
-      </div>
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">🛋️</div>
-          <p className="fw-semibold mb-0">Home</p>
-        </div>
-      </div>
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">💄</div>
-          <p className="fw-semibold mb-0">Beauty</p>
-        </div>
-      </div>
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">👟</div>
-          <p className="fw-semibold mb-0">Footwear</p>
-        </div>
-      </div>
-
-      <div className="col-6 col-sm-4 col-md-2">
-        <div className="card border-0 shadow-sm text-center py-3">
-          <div className="fs-1">🛍️</div>
-          <p className="fw-semibold mb-0">Accessories</p>
-        </div>
-      </div>
-
+      
     </div>
+
+  )
+)
+
+  }
   </div>
+</div>
+</div>
 </section>
-{/* Featured Products */}
+{/* feature*/}
+
 <section className="py-4">
   <div className="container">
 
-    <h5 className="fw-bold mb-3">
+    <h2 className="fw-bold mb-3">
       Featured Products
-    </h5>
+    </h2>
 
     <div className="row g-3">
 
-      {/* Product 1 */}
-      <div className="col-12 col-sm-6 col-md-3">
-        <div className="card border-0 shadow-sm">
+      {featureproducts.map((p) => (
 
-          <div className="position-relative">
+        <div key={p.id} className="col-12 col-sm-6 col-md-3">
 
-            <span className="badge bg-danger position-absolute top-0 start-0 m-2">
-              -30%
-            </span>
+          <div className="card border-0 shadow-sm">
 
-            <img
-              src="/watch.avif"
-              className="card-img-top product-img"
-              alt="Smart Watch"
-            />
+            <div className="position-relative">
 
-          </div>
 
-          <div className="card-body">
-
-            <h6 className="card-title">
-              Smart Watch
-            </h6>
-
-            <div className="text-warning mb-2">
-              ★★★★★
-            </div>
-
-            <div className="d-flex justify-content-between align-items-center">
-
-              <strong className="text-primary">
-                ₹2,999
-              </strong>
-
-              <button className="btn btn-primary btn-sm">
-                Add
-              </button>
+              <img
+                src={p.image}
+                className="card-img-top product-img"
+                alt={p.name}
+              />
 
             </div>
 
-          </div>
+            <div className="card-body">
 
-        </div>
-      </div>
+              <h6 className="card-title">
+                {p.name}
+              </h6>
 
+              <div className="text-warning mb-2">
+                {"★".repeat(p.rating)}
+              </div>
 
-      {/* Product 2 */}
-      <div className="col-12 col-sm-6 col-md-3">
-        <div className="card border-0 shadow-sm">
+              <div className="d-flex justify-content-between align-items-center">
 
-          <div className="position-relative">
+                <strong className="text-primary">
+                  {p.price}
+                </strong>
 
-            <span className="badge bg-danger position-absolute top-0 start-0 m-2">
-              -20%
-            </span>
+                <button className="btn btn-primary btn-sm">
+                  Add
+                </button>
 
-            <img
-              src="/headphones.avif"
-              className="card-img-top product-img"
-              alt="Wireless Headphones"
-            />
-
-          </div>
-
-          <div className="card-body">
-
-            <h6 className="card-title">
-              Wireless Headphones
-            </h6>
-
-            <div className="text-warning mb-2">
-              ★★★★★
-            </div>
-
-            <div className="d-flex justify-content-between align-items-center">
-
-              <strong className="text-primary">
-                ₹1,999
-              </strong>
-
-              <button className="btn btn-primary btn-sm">
-                Add
-              </button>
+              </div>
 
             </div>
 
           </div>
 
         </div>
-      </div>
 
+      ))}
 
-      {/* Product 3 */}
-      <div className="col-12 col-sm-6 col-md-3">
-        <div className="card border-0 shadow-sm">
+    </div>
 
-          <div className="position-relative">
+  </div>
+</section>
+<section>
+  <div className="container-fluid bg-warning py-4">
+    <div className="container">
+      
+      <div className="d-flex justify-content-between align-items-center">
+        <h3 className="fw-bold mb-0">
+          Buy 1 Get 1 Free 
+        </h3>
 
-            <span className="badge bg-danger position-absolute top-0 start-0 m-2">
-              -25%
-            </span>
-
-            <img
-              src="/shoes.jpg"
-              className="card-img-top product-img"
-              alt="Running Shoes"
-            />
-
-          </div>
-
-          <div className="card-body">
-
-            <h6 className="card-title">
-              Running Shoes
-            </h6>
-
-            <div className="text-warning mb-2">
-              ★★★★★
-            </div>
-
-            <div className="d-flex justify-content-between align-items-center">
-
-              <strong className="text-primary">
-                ₹2,499
-              </strong>
-
-              <button className="btn btn-primary btn-sm">
-                Add
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-
-      {/* Product 4 */}
-      <div className="col-12 col-sm-6 col-md-3">
-        <div className="card border-0 shadow-sm">
-
-          <div className="position-relative">
-
-            <span className="badge bg-danger position-absolute top-0 start-0 m-2">
-              -15%
-            </span>
-
-            <img
-              src="/bag.webp"
-              className="card-img-top product-img"
-              alt="Backpack"
-            />
-
-          </div>
-
-          <div className="card-body">
-
-            <h6 className="card-title">
-              Backpack
-            </h6>
-
-            <div className="text-warning mb-2">
-              ★★★★★
-            </div>
-
-            <div className="d-flex justify-content-between align-items-center">
-
-              <strong className="text-primary">
-                ₹1,499
-              </strong>
-
-              <button className="btn btn-primary btn-sm">
-                Add
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
+        <button className="btn btn-dark">
+          Explore Deals
+        </button>
       </div>
 
     </div>
   </div>
 </section>
+<nav className="navbar navbar-dark bg-dark py-4">
+  <div className="container">
+
+    <div className="row w-100">
+
+     
+      <div className="col-md-3">
+        <h6 className="text-white">Company</h6>
+        
+          <h6 className="text-white-50">About</h6>
+          <h6 className="text-white-50">Carries</h6>
+        
+      </div>
+
+      
+      <div className="col-md-3">
+        <h6 className="text-white">Help</h6>
+        
+          <h6 className="text-white-50">Support</h6>
+          
+          <h6 className="text-white-50">FAQ's</h6>
+        
+      </div>
+
+     
+      <div className="col-md-3">
+        <h6 className="text-white">Policy</h6>
+        
+          <h6 className="text-white-50">Privacy</h6>
+          
+          <h6 className="text-white-50">Terms</h6>
+        
+      </div>
+
+      
+      <div className="col-md-3">
+        <h6 className="text-white">Subscribe</h6>
+        <input
+          type="email"
+          className="form-control"
+          placeholder="Email"
+        />
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <div className="w-100 border-top border-secondary mt-4 pt-3 text-center">
+  <p className="text-white-50 mb-0">
+    © 2026 MyShop
+  </p>
+</div>
+</nav>
+
+
     </>
   );
 }

@@ -1,0 +1,31 @@
+[{
+    "id":1,
+    "icon":"fas fa-laptop",
+    "name":"electronics"
+},
+{
+    "id":2,
+   "icon":"fas fa-tshirt",
+    "name":"clothes"
+},
+{
+    "id":3,
+    "icon":"fas fa-couch",
+    "name":"furniture"
+},
+{
+    "id":4,
+    "icon":"fas fa-capsules",
+   "name":"capsules"
+},
+{
+    "id":5,
+    "icon":"fas fa-headphones",
+    "name":"HearCore"
+},
+{
+    "id":6,
+    "icon":	"fas fa-mobile-alt",
+    "name":"Mobiles"
+}
+]
