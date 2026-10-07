@@ -1,6 +1,7 @@
 import "./App.css";
 import  categories from "./data/categories.json";
 import  featureproducts from "./data/featureproducts.json";
+import Viewall from "./pages/Viewall.jsx";
 
 function App() {
   console.log(categories);
@@ -55,7 +56,7 @@ function App() {
           alt="Big Sale"
           className="img-fluid rounded"
         />
-      </div>
+      </div>   
 
     </div>
   </div>
@@ -91,10 +92,13 @@ function App() {
 
 <section className="py-4">
   <div className="container">
+<div className="d-flex justify-content-between align-items-center mb-4">
+  <h2 className="fw-bold mb-0">
+    Featured Products
+  </h2>
 
-    <h2 className="fw-bold mb-3">
-      Featured Products
-    </h2>
+  <Viewall />
+</div>
 
     <div className="row g-3">
 
