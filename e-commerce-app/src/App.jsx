@@ -83,7 +83,8 @@ function App() {
    <div  key={c.id} className="col-6 col-sm-4 col-md-2">
       
       <div className="card border-0 shadow-sm text-center py-3">
-       <i className={c.icon }></i>
+       <i className={c.icon }
+       style={{ fontSize: "70px" }}> </i>
           <p className="fw-semibold mb-0">{c.name}</p>
         </div>
       
