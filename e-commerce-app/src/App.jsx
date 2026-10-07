@@ -1,12 +1,21 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
-import  categories from "./data/categories.json";
-import  featureproducts from "./data/featureproducts.json";
+import categories from "./data/categories.json";
+import featureproducts from "./data/featureproducts.json";
 import Viewall from "./pages/Viewall.jsx";
+
 
 function App() {
   console.log(categories);
+
   return (
-    <>
+    <BrowserRouter>
+      <Routes>
+
+        <Route
+          path="/"
+          element={
+            <>
       <nav className="navbar navbar-light bg-light">
         <div className="container-fluid">
           <a className="navbar-brand fw-bold text-primary" href="#">
@@ -97,7 +106,9 @@ function App() {
     Featured Products
   </h2>
 
-  <Viewall />
+  <Link to="/viewall" className="text-primary text-decoration-none fw-semibold">
+  View All
+</Link>
 </div>
 
     <div className="row g-3">
@@ -226,8 +237,17 @@ function App() {
 </nav>
 
 
-    </>
+                </>
+          }
+        />
+
+        <Route
+          path="/viewall"
+          element={<Viewall />}
+        />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
-
 export default App;
