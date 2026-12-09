@@ -1,0 +1,8 @@
+.badge {
+  margin-right: 15px;
+  padding: 8px 15px;
+  background-color: lightblue;
+  border-radius: 5px;
+  color: black;
+  display: inline-block;
+}

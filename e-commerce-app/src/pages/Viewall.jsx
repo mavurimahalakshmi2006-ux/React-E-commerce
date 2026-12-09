@@ -1,10 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 
 function Viewall() {
 
   const products = [
     {
-      id: 1,
+      id: 1,   
       name: "Wireless Headphones",
       brand: "Sonic",
       price: 1299,
@@ -132,6 +132,10 @@ function Viewall() {
       image: "/football.jpg"
     }
   ];
+  const [categories, setCategories] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [ratings, setRatings] = useState([]);
+  const [prices, setPrices] = useState([]);
 
   return (
     <>
@@ -174,123 +178,116 @@ function Viewall() {
                 <h5 className="fw-bold mb-4">
                   Filters
                 </h5>
+                <div className="d-flex gap-2 mt-3">
+  </div>
 
                 {/* Category */}
                 <h6>Category</h6>
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    Electronics
-                  </label>
-                </div>
+                <div className="mb-3">
+  
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    Fashion
-                  </label>
-                </div>
+  {["Electronics", "Fashion", "Home", "Sports"].map((item) => (
+    <div key={item}>
+      <input
+        type="checkbox"
+        value={item}
+        checked={categories.includes(item)}
+        onChange={(e) => {
+          if (e.target.checked) {
+            setCategories([...categories, item]);
+          } else {
+            setCategories(categories.filter((c) => c!== item));
+          }
+          }}
+          />
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    Home
-                  </label>
-                </div>
+         <label className="ms-2">{item}</label>
+        </div>
+         ))}
+         </div>
 
-                <div className="form-check mb-4">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    Sports
-                  </label>
-                </div>
+                 
 
                 {/* Price */}
-                <h6>Price</h6>
+<h6>Price</h6>
 
-                <div className="form-check">
-                  <input className="form-check-input" type="radio" name="price" />
-                  <label className="form-check-label">
-                    Under ₹500
-                  </label>
-                </div>
+{["Under ₹500", "₹500 - ₹1000", "₹1000 - ₹5000", "Above ₹5000"].map((item) => (
+  <div key={item}>
+    <input
+      type="checkbox"
+      value={item}
+      checked={prices.includes(item)}
+      onChange={(e) => {
+        if (e.target.checked) {
+          setPrices([...prices, item]);
+        } else {
+          setPrices(prices.filter((c) => c !== item));
+        }
+      }}
+    />
 
-                <div className="form-check">
-                  <input className="form-check-input" type="radio" name="price" />
-                  <label className="form-check-label">
-                    ₹500 - ₹1000
-                  </label>
-                </div>
+    <label className="ms-2">{item}</label>
+  </div>
+))}
 
-                <div className="form-check">
-                  <input className="form-check-input" type="radio" name="price" />
-                  <label className="form-check-label">
-                    ₹1000 - ₹5000
-                  </label>
-                </div>
 
-                <div className="form-check mb-4">
-                  <input className="form-check-input" type="radio" name="price" />
-                  <label className="form-check-label">
-                    Above ₹5000
-                  </label>
-                </div>
+                
 
                 {/* Brand */}
                 <h6>Brand</h6>
+                {["Sonic", "Pulse", "Stride", "Loom","Hearth"].map((item) => (
+  <div key={item}>
+    <input
+      type="checkbox"
+      value={item}
+      checked={brands.includes(item)}
+      onChange={(e) => {
+        if (e.target.checked) {
+          setBrands([...brands, item]);
+        } else {
+          setBrands(brands.filter((c) => c !== item));
+        }
+      }}
+    />
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">Sonic</label>
-                </div>
+    <label className="ms-2">{item}</label>
+  </div>
+))}
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">Pulse</label>
-                </div>
-
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">Stride</label>
-                </div>
-
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">Loom</label>
-                </div>
-
-                <div className="form-check mb-4">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">Hearth</label>
-                </div>
-
+                
                 {/* Rating */}
                 <h6>Rating</h6>
+                {["⭐ 4 & above", "⭐ 3 & above"].map((item) => (
+  <div key={item}>
+    <input
+      type="checkbox"
+      value={item}
+      checked={ratings.includes(item)}
+      onChange={(e) => {
+        if (e.target.checked) {
+          setRatings([...ratings, item]);
+        } else {
+          setRatings(ratings.filter((c) => c !== item));
+        }
+      }}
+    />
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    ⭐ 4 & above
-                  </label>
-                </div>
+    <label className="ms-2">{item}</label>
+  </div>
+))}
 
-                <div className="form-check mb-4">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    ⭐ 3 & above
-                  </label>
-                </div>
+                
 
-                {/* Availability */}
-                <h6>Availability</h6>
+                
 
-                <div className="form-check">
-                  <input className="form-check-input" type="checkbox" />
-                  <label className="form-check-label">
-                    In Stock
-                  </label>
-                </div>
+                <div className="d-grid gap-2">
+                  <button className="btn btn-primary"> Apply</button>
+                  
+                  <button className="btn btn-secondary">Clear</button>
+                  </div>
+                 
+                  
 
               </div>
             </div>
@@ -355,6 +352,7 @@ function Viewall() {
                       <button className="btn btn-dark w-100 mt-2">
                         Add to Cart
                       </button>
+                      
 
                     </div>
 
